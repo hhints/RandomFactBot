@@ -13,8 +13,23 @@ def randNumFacts():
               response.status_code}")
 
 
+def userInput():
+    play = True
+
+    while play:
+        userChoice = input("Type 'fact' or type 'exit' to quit: ").lower()
+        if userChoice in ["exit", "quit"]:
+            play = False
+        elif userChoice == "fact":
+            randNumFacts()
+
+        else:
+            print("wrong input")
+            # userChoice = input("Type 'fact' or type 'exit' to quit: ").lower()
+
+
 def main():
-    randNumFacts()
+    userInput()
 
 
 main()
