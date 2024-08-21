@@ -72,6 +72,17 @@ def PrintFacts(chosen):
         #formate
         factSentence= f" Year:{firstEvent['year']} - Event: {firstEvent['text']}"
         return factSentence
+    elif chosen=="number":
+        url=apiChoices[chosen]
+        #send requestion 
+        response=requests.get(url)
+        return response.text
+        #convert to python
+        factData=response.json()
+      
+        #formate
+        factSentence= f"{factData.text}"
+        return factSentence
         
         
         
