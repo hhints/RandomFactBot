@@ -1,6 +1,94 @@
 import requests
 
 
+#dicitionary to hold the list of apis
+apiChoices= {"number":"http://numbersapi.com/random/trivia",
+             "cat":"https://catfact.ninja/fact?max_length=55",
+             "dog":"https://dog-api.kinduff.com/api/facts?max_length=55",
+             "trivia":"https://opentdb.com/api.php?amount=1",
+             "randFact": "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en",
+             "onThisDay":"https://history.muffinlabs.com/date"
+             
+             
+             }
+
+
+def PrintFacts(chosen):
+    if chosen=="cat":
+        #get url
+        url=apiChoices[chosen]
+        #send requestion 
+        response=requests.get(url)
+        #convert to python
+        factData=response.json()
+        #formate
+        factSentence= f"{factData['fact']}"
+        return factSentence
+    elif chosen=="dog":
+        #get url
+        url=apiChoices[chosen]
+        #send requestion 
+        response=requests.get(url)
+        #convert to python
+        factData=response.json()
+        #formate
+        factSentence= f"{factData['facts'][0]}"
+        return factSentence
+    #fix trivia 
+    elif chosen=="trivia":
+        #get url
+        url=apiChoices[chosen]
+        #send requestion 
+        response=requests.get(url)
+        #convert to python
+        factData=response.json()
+        #first elemcnet in result 
+        factQuestion=factData['results'][0]['question']
+        factAnswer=factData['results'][0]['correct_answer']
+        #formate
+        factSentence= f"{factQuestion} {factAnswer}"
+        return factSentence
+    #fix fact it reutns NONE
+    elif chosen=="useless fact" or chosen== "fact":
+        chosen="randFact"
+        #get url
+        url=apiChoices[chosen]
+        #send requestion 
+        response=requests.get(url)
+        #convert to python
+        factData=response.json()
+        #formate
+        factSentence= f"{factData['text']}"
+        return factSentence
+    elif chosen=="Fact of the day" or chosen== "dayh":
+        chosen="onThisDay"
+        #get url
+        url=apiChoices[chosen]
+        #send requestion 
+        response=requests.get(url)
+        #convert to python
+        factData=response.json()
+        firstEvent=factData['data']['Events'][0]
+        #formate
+        factSentence= f" Year:{firstEvent['year']} - Event: {firstEvent['text']}"
+        return factSentence
+        
+        
+        
+    
+def getFacts(userCategory):
+    #choose from categories 
+    if userCategory in apiChoices:
+        url= apiChoices[userCategory]
+        response= requests.get(url)
+        #check if success
+        if response.status_code==200:
+            return PrintFacts(userCategory)
+        else:
+            return "Failed to retrieve fact. Try again."
+    else:
+        "Invalid choice, please choose a valid category"
+
 def randNumFacts():
     url = "http://numbersapi.com/random/trivia"
     # send a GET request
@@ -9,23 +97,23 @@ def randNumFacts():
     if response.status_code == 200:
         print(f"Random Number Trivia: {response.text}")
     else:
-        print(f"Failed to retrieve trivia. Status code: {
-              response.status_code}")
+        print(f"Failed to retrieve trivia. Status code: {response.status_code}")
 
 
 def userInput():
     play = True
-
+    print("\033[1mWelcome to random fact\033[0")
     while play:
-        userChoice = input("Type 'fact' or type 'exit' to quit: ").lower()
+        # bold formating \033[1m
+        
+        print("\nType to choose from available categories: number, cat, dog, Trivia , useless Fact or useless, Fact of the day or dayh ")
+        userChoice = input("choose a category or type 'exit' to quit: ").lower()
         if userChoice in ["exit", "quit"]:
             play = False
-        elif userChoice == "fact":
-            randNumFacts()
-
         else:
-            print("wrong input")
-            # userChoice = input("Type 'fact' or type 'exit' to quit: ").lower()
+            factResult=getFacts(userChoice)
+            print(f"\n {factResult}\n")
+      
 
 
 def main():
