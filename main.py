@@ -5,7 +5,7 @@ import requests
 apiChoices= {"number":"http://numbersapi.com/random/trivia",
              "cat":"https://catfact.ninja/fact?max_length=55",
              "dog":"https://dog-api.kinduff.com/api/facts?max_length=55",
-             "trivia":"https://opentdb.com/api.php?amount=1",
+             "trivia":"https://opentdb.com/api.php?amount=2&category=20",
              "randFact": "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en",
              "onThisDay":"https://history.muffinlabs.com/date"
              
@@ -34,20 +34,7 @@ def PrintFacts(chosen):
         #formate
         factSentence= f"{factData['facts'][0]}"
         return factSentence
-    #fix trivia 
-    elif chosen=="trivia":
-        #get url
-        url=apiChoices[chosen]
-        #send requestion 
-        response=requests.get(url)
-        #convert to python
-        factData=response.json()
-        #first elemcnet in result 
-        factQuestion=factData['results'][0]['question']
-        factAnswer=factData['results'][0]['correct_answer']
-        #formate
-        factSentence= f"{factQuestion} {factAnswer}"
-        return factSentence
+   
     #fix fact it reutns NONE
     elif chosen=="useless fact" or chosen== "fact":
         chosen="randFact"
@@ -58,7 +45,7 @@ def PrintFacts(chosen):
         #convert to python
         factData=response.json()
         #formate
-        factSentence= f"{factData['text']}"
+        factSentence= f"{factData["text"]}"
         return factSentence
     elif chosen=="Fact of the day" or chosen== "dayh":
         chosen="onThisDay"
@@ -70,19 +57,14 @@ def PrintFacts(chosen):
         factData=response.json()
         firstEvent=factData['data']['Events'][0]
         #formate
-        factSentence= f" Year:{firstEvent['year']} - Event: {firstEvent['text']}"
+        factSentence= f" Year: {firstEvent['year']}  Event: {firstEvent['text']}"
         return factSentence
     elif chosen=="number":
         url=apiChoices[chosen]
         #send requestion 
         response=requests.get(url)
         return response.text
-        #convert to python
-        factData=response.json()
-      
-        #formate
-        factSentence= f"{factData.text}"
-        return factSentence
+     
         
         
         
@@ -97,6 +79,20 @@ def getFacts(userCategory):
             return PrintFacts(userCategory)
         else:
             return "Failed to retrieve fact. Try again."
+    elif userCategory == "useless fact" or userCategory=="fact":
+        url=apiChoices["randFact"]
+        response=requests.get(url)
+        if response.status_code==200:
+            return PrintFacts(userCategory)
+        else:
+            return "failed"
+    elif userCategory == "Fact of the day"or userCategory=="dayh":
+        url=apiChoices["onThisDay"]
+        response=requests.get(url)
+        if response.status_code==200:
+            return PrintFacts(userCategory)
+        else:
+            return "failed"
     else:
         "Invalid choice, please choose a valid category"
 
@@ -117,7 +113,7 @@ def userInput():
     while play:
         # bold formating \033[1m
         
-        print("\nType to choose from available categories: number, cat, dog, Trivia , useless Fact or useless, Fact of the day or dayh ")
+        print("\nType to choose from available categories: number, cat, dog, useless Fact or useless, Fact of the day or dayh ")
         userChoice = input("choose a category or type 'exit' to quit: ").lower()
         if userChoice in ["exit", "quit"]:
             play = False
