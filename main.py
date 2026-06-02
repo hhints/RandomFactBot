@@ -94,7 +94,7 @@ def getFacts(userCategory):
         else:
             return "failed"
     else:
-        "Invalid choice, please choose a valid category"
+       return "Invalid choice, please choose a valid category"
 
 def randNumFacts():
     url = "http://numbersapi.com/random/trivia"
