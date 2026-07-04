@@ -45,7 +45,7 @@ def PrintFacts(chosen):
         #convert to python
         factData=response.json()
         #formate
-        factSentence= f"{factData["text"]}"
+        factSentence= f"{factData['text']}"
         return factSentence
     elif chosen=="Fact of the day" or chosen== "dayh":
         chosen="onThisDay"
@@ -94,7 +94,7 @@ def getFacts(userCategory):
         else:
             return "failed"
     else:
-        "Invalid choice, please choose a valid category"
+       return "Invalid choice, please choose a valid category"
 
 def randNumFacts():
     url = "http://numbersapi.com/random/trivia"
